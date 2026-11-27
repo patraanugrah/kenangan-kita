@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#d8eaff">
+  <title>love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #d8eaff;
+      --ink: #342d2a;
+      --muted: #82766f;
+      --rose: #a96059;
+      --rose-dark: #874b46;
+      --line: #c1d9ee;
+      --white: #fffdfa;
+      font-family: "DM Sans", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+
+    .topbar {
+      width: min(1120px, calc(100% - 48px));
+      height: 76px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 19px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .brand span { color: var(--rose); }
+    .topbar nav { display: flex; gap: 30px; }
+    .topbar nav a {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .topbar nav a:hover { color: var(--rose-dark); }
+
+    .hero {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 580px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 0.88fr;
+      align-items: center;
+      gap: 60px;
+      padding: 66px 0 74px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      color: var(--rose);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+    h1, h2, blockquote { font-family: "Playfair Display", serif; }
+    h1 {
+      max-width: 570px;
+      margin: 0;
+      font-size: clamp(48px, 6.3vw, 78px);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 1.08;
+    }
+    h1 em {
+      color: var(--rose);
+      font-weight: 500;
+    }
+    .intro {
+      max-width: 440px;
+      margin: 24px 0 30px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 3px;
+      background: var(--rose);
+      color: white;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .button:hover { background: var(--rose-dark); transform: translateY(-1px); }
+    .button:focus-visible, .remove-photo:focus-visible, a:focus-visible {
+      outline: 3px solid #d5a39b;
+      outline-offset: 3px;
+    }
+    .hero-art {
+      position: relative;
+      min-height: 390px;
+      display: grid;
+      place-items: center;
+    }
+    .hero-art::before {
+      position: absolute;
+      width: min(82%, 350px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #bcd8f0;
+      content: "";
+    }
+    .photo-frame {
+      position: relative;
+      width: min(76%, 310px);
+      padding: 12px 12px 48px;
+      transform: rotate(3deg);
+      background: var(--white);
+      box-shadow: 0 18px 55px #4e37231a;
+    }
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      object-fit: cover;
+      background: #d4e5f4;
+    }
+    .photo-frame img[hidden] { display: none; }
+    .photo-caption {
+      position: absolute;
+      right: 12px;
+      bottom: 13px;
+      left: 12px;
+      color: var(--muted);
+      font-family: "Playfair Display", serif;
+      font-size: 15px;
+      text-align: center;
+    }
+    .photo-frame .photo-empty {
+      width: 100%;
+      aspect-ratio: 4 / 4.5;
+      display: grid;
+      place-content: center;
+      gap: 8px;
+      background: #d4e5f4;
+      color: #947e70;
+      text-align: center;
+    }
+    .photo-empty span:first-child { font-size: 36px; }
+    .photo-empty span:last-child { font-size: 12px; }
+    .sparkle {
+      position: absolute;
+      z-index: 1;
+      color: var(--rose);
+      font-family: "Playfair Display", serif;
+      font-size: 29px;
+    }
+    .sparkle-one { top: 36px; right: 13%; }
+    .sparkle-two { bottom: 35px; left: 12%; font-size: 21px; }
+
+    .message-section {
+      padding: 84px 24px 92px;
+      background: #c5ddf3;
+      text-align: center;
+    }
+    .message-section .eyebrow { justify-content: center; }
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+    }
+    blockquote {
+      max-width: 690px;
+      margin: 24px auto 16px;
+      color: #5d4c45;
+      font-size: clamp(18px, 2.2vw, 23px);
+      font-style: italic;
+      line-height: 1.8;
+    }
+    .reconnect-note {
+      margin: 26px 0 0;
+      color: var(--rose-dark);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(20px, 2.6vw, 27px);
+      font-weight: 600;
+    }
+    .signature {
+      margin: 20px 0 0;
+      color: var(--rose);
+      font-family: "Playfair Display", serif;
+      font-size: 17px;
+    }
+
+    .memories {
+      width: min(1120px, calc(100% - 48px));
+      margin: auto;
+      padding: 84px 0 96px;
+    }
+    .memories-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+    .memories-heading .eyebrow { margin-bottom: 14px; }
+    .memories-heading h2 { font-size: clamp(36px, 4.5vw, 52px); }
+    .memories-heading > p {
+      max-width: 280px;
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .memory-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 250px;
+      background: #d4e5f4;
+    }
+    .memory-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      display: block;
+      object-fit: cover;
+      transition: transform 300ms ease;
+    }
+    .memory-card video {
+      width: 100%;
+      height: 100%;
+      min-height: 250px;
+      display: block;
+      background: #d4e5f4;
+      object-fit: cover;
+    }
+    .memory-card:hover img { transform: scale(1.035); }
+    .memory-card figcaption {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 35px 16px 15px;
+      background: linear-gradient(transparent, #201813a8);
+      color: white;
+      font-family: "Playfair Display", serif;
+      font-size: 17px;
+    }
+    .memory-card figure { margin: 0; }
+    .remove-photo {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      border-radius: 50%;
+      background: #201813a8;
+      color: white;
+      cursor: pointer;
+      font-size: 19px;
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+    .memory-card:hover .remove-photo, .remove-photo:focus-visible { opacity: 1; }
+    .empty-gallery {
+      grid-column: 1 / -1;
+      padding: 46px 24px;
+      border: 1px dashed #a9c5df;
+      color: var(--muted);
+      text-align: center;
+    }
+    .empty-gallery p { margin: 0 0 16px; font-size: 14px; }
+    .media-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .upload-note {
+      margin: 17px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .closing-note {
+      margin: 38px 0 0;
+      color: var(--rose-dark);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(20px, 2.6vw, 27px);
+      line-height: 1.7;
+      text-align: center;
+    }
+    .closing-note span {
+      color: var(--muted);
+      font-size: 0.78em;
+      font-style: italic;
+    }
+    .footer {
+      padding: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: "Playfair Display", serif;
+      font-size: 14px;
+      text-align: center;
+    }
+    .footer span { color: var(--rose); }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+
+    @media (max-width: 760px) {
+      .topbar { height: 66px; }
+      .topbar nav { gap: 17px; }
+      .topbar nav a { font-size: 12px; }
+      .hero {
+        min-height: unset;
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding: 65px 0 48px;
+      }
+      .hero-copy { text-align: center; }
+      .hero-copy .eyebrow { justify-content: center; }
+      .hero-copy h1, .intro { margin-right: auto; margin-left: auto; }
+      .hero-art { min-height: 350px; }
+      .photo-frame { width: min(64%, 260px); }
+      .memories-heading { align-items: start; flex-direction: column; }
+      .memories-heading > p { max-width: 420px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .memory-card, .memory-card img, .memory-card video { min-height: 210px; }
+    }
+    @media (max-width: 460px) {
+      .topbar, .hero, .memories { width: calc(100% - 36px); }
+      .brand { font-size: 17px; }
+      .topbar nav { gap: 12px; }
+      .topbar nav a { font-size: 11px; }
+      .hero { padding-top: 55px; }
+      .hero-art { min-height: 310px; }
+      .gallery { grid-template-columns: 1fr; }
+      .memory-card, .memory-card img, .memory-card video { min-height: 250px; }
+      .remove-photo { opacity: 1; }
+      .memories { padding: 66px 0 72px; }
+      .message-section { padding-top: 68px; padding-bottom: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#beranda">untuk kita<span>.</span></a>
+    <nav aria-label="Navigasi utama">
+      <a href="#pesan">Pesan</a>
+      <a href="#kenangan">Kenangan</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="hero-copy">
+        <p class="eyebrow">sebuah halaman kecil untukmu</p>
+        <h1>Terima kasih sudah menjadi bagian dari kehidupanku selama ini,semoga kita terus bersama <em>cerita ini.</em></h1>
+        <p class="intro">Untuk semua canda tawa, obrolan, waktu, dan hal-hal sederhana yang terasa istimewa karena kita menjalaninya bersama. Aku bersyukur punya kenangan ini bersamamu dudd.</p>
+        <a class="button" href="#kenangan">Lihat kenangan <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-label="Foto kenangan pilihan">
+        <span class="sparkle sparkle-one" aria-hidden="true">✳</span>
+        <span class="sparkle sparkle-two" aria-hidden="true">✳</span>
+        <div class="photo-frame">
+          <div class="photo-empty" id="hero-empty">
+            <span aria-hidden="true">♡</span>
+            <span>Foto favorit kita</span>
+          </div>
+          <img id="hero-photo" alt="Foto kenangan pilihan" hidden>
+          <span class="photo-caption">momen yang selalu kusimpan</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="message-section" id="pesan">
+      <p class="eyebrow">dari hatiku</p>
+      <h2>Untuk semua hal baik yang kita bagi</h2>
+      <blockquote>“Terima kasih sudah hadir, mendengarkan, dan membuat hari-hari biasa terasa lebih berarti. Apa pun yang datang setelah ini, bagian cerita kita akan selalu punya tempat istimewa di hatiku dan takkan pernah tergantikan oleh siapapun itu.”</blockquote>
+      <p class="reconnect-note">Mari kita rangkai cerita ini kembali menjadi yang lebih menyenangkan dan tidak mengulangi hal pernah terulang disebelumnya.</p>
+      <p class="signature">iloveyoumoremoremore sayangg,cepet kembali yaa aku sangat sangat rindu  kamu <span aria-hidden="true">♡</span></p>
+    </section>
+
+    <section class="memories" id="kenangan">
+      <div class="memories-heading">
+        <div>
+          <p class="eyebrow">potongan cerita kita</p>
+          <h2>Kenangan kecil,<br>rasa yang besar.</h2>
+        </div>
+        <div>
+          <p id="memory-description">Foto dan video kenangan kita yang sudah dipilih dan disimpan oleh pemilik halaman.</p>
+          <div id="owner-tools" hidden>
+            <label class="button" for="photo-input">＋ Tambah foto</label>
+            <input class="visually-hidden" id="photo-input" type="file" accept="image/*" multiple>
+            <label class="button" for="video-input">＋ Tambah video</label>
+            <input class="visually-hidden" id="video-input" type="file" accept="video/*" multiple>
+            <button class="button" id="export-media" type="button">Siapkan file untuk dipublikasikan</button>
+          </div>
+        </div>
+      </div>
+      <div class="gallery" id="gallery" aria-live="polite">
+        <div class="empty-gallery" id="empty-gallery">
+          <p>Belum ada foto atau video kenangan.</p>
+        </div>
+      </div>
+      <p class="upload-note" id="storage-status" role="status" aria-live="polite">Memuat kenangan...</p>
+      <p class="closing-note">Mari kita rangkai cerita ini kembali menjadi yang lebih menyenangkan. duniaku hanya kamu dan bersamamu aku jadi tahu dunia <br><span>i will always love u and i hope you do too</span></p>
+    </section>
+  </main>
+
+  <footer class="footer">berat rasanya menjalani hidupku disaat kita lagi break kaya gini,ku harap kamu tetap ingin kembali kepadaku dan kita merangkai kembali yaaaa duddd <span aria-hidden="true">♡</span></footer>
+
+  <script>
+    const gallery = document.querySelector("#gallery");
+    const emptyGallery = document.querySelector("#empty-gallery");
+    const heroPhoto = document.querySelector("#hero-photo");
+    const heroEmpty = document.querySelector("#hero-empty");
+    const storageStatus = document.querySelector("#storage-status");
+    const ownerTools = document.querySelector("#owner-tools");
+    const photoInput = document.querySelector("#photo-input");
+    const videoInput = document.querySelector("#video-input");
+    const exportButton = document.querySelector("#export-media");
+    const isOwner = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    let databasePromise;
+    let localUrls = new Set();
+
+    if (isOwner) ownerTools.hidden = false;
+
+    function updateHeroPhoto() {
+      const firstPhoto = gallery.querySelector(".memory-card img");
+      if (firstPhoto) {
+        heroPhoto.src = firstPhoto.src;
+        heroPhoto.hidden = false;
+        heroEmpty.hidden = true;
+      } else {
+        heroPhoto.removeAttribute("src");
+        heroPhoto.hidden = true;
+        heroEmpty.hidden = false;
+      }
+    }
+
+    function renderMedia(media) {
+      const card = document.createElement("article");
+      card.className = "memory-card";
+      const figure = document.createElement("figure");
+      let visual;
+      if (media.type === "video") {
+        const video = document.createElement("video");
+        video.src = media.src;
+        video.controls = true;
+        video.preload = "metadata";
+        video.playsInline = true;
+        visual = video;
+      } else {
+        const image = document.createElement("img");
+        image.src = media.src;
+        image.alt = media.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
+        image.loading = "lazy";
+        visual = image;
+      }
+      const caption = document.createElement("figcaption");
+      caption.textContent = media.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ") || "Kenangan kita";
+
+      figure.append(visual, caption);
+      card.append(figure);
+      if (isOwner && media.local) {
+        const removeButton = document.createElement("button");
+        removeButton.className = "remove-photo";
+        removeButton.type = "button";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label", "Hapus " + caption.textContent);
+        removeButton.addEventListener("click", () => removeMedia(media, card));
+        card.append(removeButton);
+      }
+      gallery.append(card);
+    }
+
+    function openDatabase() {
+      if (!databasePromise) {
+        databasePromise = new Promise((resolve, reject) => {
+          const request = indexedDB.open("untuk-kita-memories", 1);
+          request.onupgradeneeded = () => request.result.createObjectStore("photos", { keyPath: "id", autoIncrement: true });
+          request.onsuccess = () => resolve(request.result);
+          request.onerror = () => reject(request.error);
+        });
+      }
+      return databasePromise;
+    }
+
+    function requestResult(request) {
+      return new Promise((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function transactionComplete(transaction) {
+      return new Promise((resolve, reject) => {
+        transaction.oncomplete = () => resolve();
+        transaction.onabort = () => reject(transaction.error);
+        transaction.onerror = () => reject(transaction.error);
+      });
+    }
+
+    async function loadLocalMedia() {
+      if (!isOwner) return 0;
+      const database = await openDatabase();
+      const transaction = database.transaction("photos", "readonly");
+      const completed = transactionComplete(transaction);
+      const media = await requestResult(transaction.objectStore("photos").getAll());
+      await completed;
+
+      let count = 0;
+      for (const item of media) {
+        const url = URL.createObjectURL(item.blob);
+        localUrls.add(url);
+        renderMedia({ ...item, src: url, local: true });
+        count++;
+      }
+      return count;
+    }
+
+    async function saveFiles(input, type) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+
+      for (const file of files) {
+        if (!file.type.startsWith(type + "/")) continue;
+        const database = await openDatabase();
+        const transaction = database.transaction("photos", "readwrite");
+        const completed = transactionComplete(transaction);
+        const item = { name: file.name, blob: file, type };
+        item.id = await requestResult(transaction.objectStore("photos").add(item));
+        await completed;
+
+        const url = URL.createObjectURL(file);
+        localUrls.add(url);
+        renderMedia({ ...item, src: url, local: true });
+      }
+      input.value = "";
+      emptyGallery.hidden = gallery.querySelectorAll(".memory-card").length > 0;
+      updateHeroPhoto();
+      storageStatus.textContent = "Foto atau video baru berhasil ditambahkan.";
+    }
+
+    async function removeMedia(media, card) {
+      const database = await openDatabase();
+      const transaction = database.transaction("photos", "readwrite");
+      const completed = transactionComplete(transaction);
+      transaction.objectStore("photos").delete(media.id);
+      await completed;
+      card.remove();
+      emptyGallery.hidden = gallery.querySelectorAll(".memory-card").length > 0;
+      updateHeroPhoto();
+      storageStatus.textContent = "Kenangan berhasil dihapus.";
+    }
+
+    function downloadFile(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      link.hidden = true;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+
+    async function exportMedia() {
+      const database = await openDatabase();
+      const transaction = database.transaction("photos", "readonly");
+      const completed = transactionComplete(transaction);
+      const media = await requestResult(transaction.objectStore("photos").getAll());
+      await completed;
+      if (!media.length) {
+        storageStatus.textContent = "Belum ada foto atau video yang ditambahkan.";
+        return;
+      }
+
+      const manifest = [];
+      for (const item of media) {
+        const extension = item.name.match(/\.[a-z0-9]{1,10}$/i);
+        const baseName = item.name.replace(/\.[^.]+$/, "").replace(/[^a-z0-9_-]+/gi, "-").replace(/^-+|-+$/g, "") || "kenangan";
+        const filename = "kenangan-" + item.id + "-" + baseName + (extension ? extension[0] : "");
+        downloadFile(item.blob, filename);
+        manifest.push({
+          name: item.name,
+          src: filename,
+          type: item.type === "video" ? "video" : "image"
+        });
+      }
+      downloadFile(new Blob([JSON.stringify({ media: manifest }, null, 2)], { type: "application/json" }), "memories.json");
+      storageStatus.textContent = "File unduhan siap. Tambahkan file unduhan dan memories.json ke folder website.";
+    }
+
+    async function loadPublishedMedia() {
+      if (location.protocol !== "http:" && location.protocol !== "https:") return 0;
+
+      const response = await fetch("./memories.json", { cache: "no-store" });
+      if (response.status === 404) return 0;
+      if (!response.ok) throw new Error("Daftar media publik gagal dimuat.");
+
+      const manifest = await response.json();
+      if (!manifest || !Array.isArray(manifest.media)) {
+        throw new Error("Format daftar media publik tidak valid.");
+      }
+
+      let loadedCount = 0;
+      for (const item of manifest.media) {
+        if (!item || typeof item.name !== "string" || typeof item.src !== "string") continue;
+        if (item.type !== "image" && item.type !== "video") continue;
+        const source = new URL(item.src, location.href);
+        if (source.origin !== location.origin) continue;
+
+        renderMedia({
+          name: item.name,
+          src: source.href,
+          type: item.type
+        });
+        loadedCount += 1;
+      }
+      return loadedCount;
+    }
+
+    async function loadMedia() {
+      try {
+        const count = await loadPublishedMedia();
+        const localCount = await loadLocalMedia();
+        emptyGallery.hidden = count > 0 || localCount > 0;
+        updateHeroPhoto();
+        if (isOwner) {
+          storageStatus.textContent = "Mode pemilik: tambahkan foto atau video dengan tombol di atas.";
+        } else {
+          storageStatus.textContent = count > 0
+            ? count + " media kenangan tersedia."
+            : "Belum ada media kenangan.";
+        }
+      } catch (error) {
+        console.error("Gagal memuat media:", error);
+        storageStatus.textContent = "Media kenangan tidak dapat dimuat.";
+      }
+    }
+
+    photoInput?.addEventListener("change", () => saveFiles(photoInput, "image"));
+    videoInput?.addEventListener("change", () => saveFiles(videoInput, "video"));
+    exportButton?.addEventListener("click", exportMedia);
+
+    window.addEventListener("pagehide", () => {
+      for (const url of localUrls) URL.revokeObjectURL(url);
+    });
+
+    loadMedia();
+  </script>
+</body>
+</html>
